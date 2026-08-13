@@ -2,7 +2,6 @@ import os
 import subprocess
 import sys
 import time
-FNULL = open(os.devnull, 'w')
 # Class for Utilities (TRT check, Power mode switching)
 # https://docs.nvidia.com/jetson/l4t/index.html#page/Tegra%2520Linux%2520Driver%2520Package%2520Development%2520Guide%2Fpower_management_jetson_xavier.html%23wwpID0E0KD0HA
 class utilities():
@@ -14,13 +13,13 @@ class utilities():
         power_cmd0 = 'nvpmodel'
         power_cmd1 = str('-m'+str(power_mode))
         subprocess.call('sudo {} {}'.format(power_cmd0, power_cmd1), shell=True,
-                        stdout=FNULL)
+                        stdout=subprocess.DEVNULL)
         print('Setting Jetson {} in max performance mode'.format(jetson_devkit))
 
     def set_jetson_clocks(self):
         clocks_cmd = 'jetson_clocks'
         subprocess.call('sudo {}'.format(clocks_cmd), shell=True,
-                        stdout=FNULL)
+                        stdout=subprocess.DEVNULL)
         print("Jetson clocks are Set")
 
     def set_jetson_fan(self, switch_opt):
@@ -28,7 +27,7 @@ class utilities():
             fan_cmd = "sh" + " " + "-c" + " " + "'echo" + " " + str(switch_opt) + " " + ">" + " " + "/sys/devices/pwm-fan/target_pwm'"
         elif os.path.exists('/sys/devices/platform/pwm-fan'):
             fan_cmd = "sh" + " " + "-c" + " " + "'echo" + " " + str(switch_opt) + " " + ">" + " " + "/sys/devices/platform/pwm-fan'"
-        subprocess.call('sudo {}'.format(fan_cmd), shell=True, stdout=FNULL)
+        subprocess.call('sudo {}'.format(fan_cmd), shell=True, stdout=subprocess.DEVNULL)
 
     def run_set_clocks_withDVFS(self):
         if self.jetson_devkit == 'tx2':
